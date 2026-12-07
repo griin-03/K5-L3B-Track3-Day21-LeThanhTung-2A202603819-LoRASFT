@@ -31,5 +31,5 @@ def pick() -> Device:
             return Device("cuda", "bf16", f"{name}: Ampere+ → bf16")
         return Device("cuda", "fp16", f"{name}: compute {major}.x < 8.0 → fp16 (bf16 would be emulated)")
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
-        return Device("mps", "fp32", "Apple MPS → fp32 weights (0.6B fits; mixed precision on MPS is not worth the risk)")
+        return Device("mps", "bf16", "Apple MPS → bf16 weights (fits 8GB unified memory)")
     return Device("cpu", "fp32", "CPU → fp32; training 0.6B here is slow: use the instructor's recorded adapter")

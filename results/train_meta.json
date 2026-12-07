@@ -1,0 +1,55 @@
+{
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": null,
+  "max_length": 1536,
+  "warmup_steps": 2,
+  "seed": 21,
+  "max_rows": 32,
+  "out": "adapters/n21-lora",
+  "data": null,
+  "mask": "last"
+ },
+ "device": {
+  "device": "cpu",
+  "precision": "fp32",
+  "note": "forced by N21_DEVICE=cpu"
+ },
+ "dataset": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 32,
+  "tokens": 34252,
+  "supervised_tokens": 977,
+  "supervised_share": 0.0285
+ },
+ "trainable_params": 10092544,
+ "total_params": 606142464,
+ "steps": 4,
+ "wall_s": 308.8,
+ "loss_log": [
+  {
+   "step": 1,
+   "loss": 0.5984
+  },
+  {
+   "step": 2,
+   "loss": 1.1181
+  },
+  {
+   "step": 4,
+   "loss": 0.343
+  }
+ ]
+}

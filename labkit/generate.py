@@ -61,13 +61,17 @@ class HFBackend:
         # Qwen3 weights are bf16. Ampere+ runs them in bf16; anything else (T4, MPS, CPU) evaluates in fp32:
         # fp16 can overflow on bf16-trained activations, and 0.6B in fp32 is only 2.4 GB.
         dtype = torch.float32
+        load_kw = {}
         if self.dev == "cuda" and torch.cuda.get_device_capability()[0] >= 8:
             dtype = torch.bfloat16
+        elif self.dev == "mps":
+            dtype = torch.bfloat16
+            load_kw["attn_implementation"] = "eager"
         self.tok = AutoTokenizer.from_pretrained(model_id)
         self.tok.padding_side = "left"
         if self.tok.pad_token_id is None:       # some free-track models ship without a pad token
             self.tok.pad_token = self.tok.eos_token
-        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(self.dev)
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, **load_kw).to(self.dev)
         if adapter:
             from peft import PeftModel
             model = PeftModel.from_pretrained(model, adapter)
