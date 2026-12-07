@@ -1,27 +1,15 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: Cá nhân (LeThanhTung) · Lớp: L3B · Repo: `K5-L3B-Track3-Day21-LeThanhTung-2A202603819-LoRASFT`
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
-
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+| 1 | Lê Thanh Tùng (trưởng nhóm) | 2A202603819 | Thực hiện toàn bộ CP1–CP4 | Có |
 
 # Cá nhân
 
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
+## LeThanhTung-2A202603819
 
-## NguyenVanA-2201234
-
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
-
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Checkpoint đã làm: CP1 / CP2 / CP3 / CP4
+- Đã làm gì: Thực hiện trọn vẹn quy trình 4 bước trên đường LogiX-VN với model `Qwen/Qwen3-0.6B`: audit loss mask (CP1), fine-tune LoRA SFT trên contract A (CP2), đánh giá so sánh công bằng base (zero/few-shot) vs adapted kèm regression check trên contract B (CP3), và merge + export GGUF (f16, Q8_0, Q4_K_M) chạy round-trip qua `llama-server` (CP4).
+- Đóng góp: 100%
